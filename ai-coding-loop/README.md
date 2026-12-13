@@ -122,14 +122,12 @@ When the loop can undo something safely (resetting refs, discarding uncommitted 
 
 ### Known gaps in this version
 
-The following break guarantee 1 or 2. They were found by the seventh Antigravity review, and fixes are in progress:
+Seven Antigravity review rounds found and fixed gaps against these guarantees, each with a regression test. These remain:
 
-- If an agent replaces `.git` with a symlink, the loop's restore of `.git` files can write into the symlink's target.
-- An unreadable folder under `.git/hooks` (`chmod 0311`) hides a planted hook from the `.git` snapshot.
-- Hooks stored in the working tree (`core.hooksPath = .husky`) run when the loop commits.
-- `git update-index --skip-worktree` hides edits to tracked files from staging, the critic and the clean-tree check.
+- **Gitignored protected files:** an unreadable folder (`chmod 0311`) can hide one from the before-and-after check, so a change to it could go unnoticed. The rule that an unreadable folder stops the run applies inside `.git` only. This weakens the protected-path check, not a numbered guarantee.
+- **Agents can still write to `.git`.** Every known way to abuse that is now caught by the checks above, but each review round so far has found a new one. The checks are only as complete as the list of ways git can be made to run code or hide changes.
 
-The structural fix for the `.git` gaps is to give the main agent a copy of the tree with no `.git`, and have the loop apply its checked changes back itself. That isn't built yet.
+The structural fix for the second gap is to give the main agent a copy of the tree with no `.git`, and have the loop apply its checked changes back itself. That isn't built yet.
 
 ## Sandboxing
 
