@@ -2,6 +2,8 @@
 
 Skills that let one AI coding agent ask another for a code review.
 
+Also here: [`ai-coding-loop`](ai-coding-loop/), a Python tool that builds a feature with one agent while a different agent reviews each iteration, until no critical findings remain.
+
 | Skill | Use it from | It runs | Requires |
 |---|---|---|---|
 | [`claude-review`](skills/claude-review/SKILL.md) | Codex, Antigravity | `claude -p "/code-review medium"` (read-only tools only) | [Claude Code](https://docs.claude.com/claude-code), logged in (`claude`, then `/login`) |
